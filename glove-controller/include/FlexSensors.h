@@ -1,9 +1,9 @@
-#ifndef SENSORGLOVE_H
-#define SENSORGLOVE_H
+#ifndef FLEXSENSORS_H
+#define FLEXSENSORS_H
 
 #include <Arduino.h>
 
-class SensorGlove{
+class FlexSensors{
 
     private:
         int IndexPin;
@@ -11,9 +11,10 @@ class SensorGlove{
 
     public: 
 
-        SensorGlove(int Index, int Middle);
+        FlexSensors(int Index, int Middle);
         float getIndexReading();
         float getMiddleReading();
+        float normalise(int raw_value);
         
 };
 
