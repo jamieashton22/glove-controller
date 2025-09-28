@@ -14,6 +14,7 @@
 FlexSensors Glove(INDEX_PIN, MIDDLE_PIN);
 Adafruit_MPU6050 mpu;
 MovingAverage ma_index(MA_SIZE);
+MovingAverage ma_middle(MA_SIZE);
 
 void setup(){
 
@@ -23,7 +24,8 @@ void setup(){
   float firstIndex = Glove.getIndexReading(); 
   ma_index.reset(firstIndex);     // fill buffer with first reading, not zeros
 
-
+  float firstMiddle = Glove.getMiddleReading();
+  ma_middle.reset(firstMiddle);
   
 }
 
@@ -45,7 +47,13 @@ void loop() {
   Serial.print(" ");
   Serial.print(index_filtered);
   Serial.print("\n");
-  
-  delay(100);
+
+
+
+  // OUTPUT TO PARSE TO PYTHON
+  // Serial.print(index);
+  // Serial.print(",");
+  // Serial.println(index_filtered);
+  // delay(10);
 
 }
